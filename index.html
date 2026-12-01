@@ -1,353 +1,579 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Online Electronics Shopping</title>
 
+    <!-- CSS -->
     <link rel="stylesheet" href="./shop.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="icon" type="image/png" href="./logo/original-logo.png">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <!-- Favicon -->
+    <link
+        rel="icon"
+        type="image/png"
+        href="logo/original-logo.png"
+    >
 </head>
+
 
 <body>
 
-    <!-- ============================== -->
-    <!-- HEADER -->
-    <!-- ============================== -->
 
-    <header>
+<!-- ====================================================== -->
+<!-- HEADER -->
+<!-- ====================================================== -->
 
-        <!-- LOGO -->
-        <div class="logo">
-            <i class="fa-solid fa-store"></i>
-            <h1>Shop Easy</h1>
-        </div>
+<header id="header">
+
+
+    <!-- ================================================== -->
+    <!-- LOGO -->
+    <!-- ================================================== -->
+
+    <div class="logo">
+
+        <i class="fa-solid fa-store"></i>
+
+        <h1>
+            Shop Easy
+        </h1>
+
+    </div>
+
+
+
+    <!-- ================================================== -->
+    <!-- SEARCH -->
+    <!-- ================================================== -->
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Search products..."
+        >
+
+        <button id="search-button">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ================================================== -->
+    <!-- SORT -->
+    <!-- ================================================== -->
+
+    <div class="sort-box">
+
+        <i class="fa-solid fa-arrow-down-wide-short sort-icon"></i>
+
+        <select id="sort-products">
+
+            <option value="default">
+                Default
+            </option>
+
+            <option value="price-low">
+                Price: Low to High
+            </option>
+
+            <option value="price-high">
+                Price: High to Low
+            </option>
+
+        </select>
+
+    </div>
+
+
+
+    <!-- ================================================== -->
+    <!-- CART + USER (desktop)  /  MOBILE MENU (phones)     -->
+    <!-- ================================================== -->
+
+    <details class="menu-container">
 
 
         <!-- MOBILE MENU BUTTON -->
-        <input type="checkbox" id="menu-toggle">
 
-        <label for="menu-toggle" class="menu-button">
+        <summary class="menu-button">
+
             <i class="fa-solid fa-bars"></i>
-        </label>
+
+        </summary>
 
 
-        <!-- NAVIGATION -->
-        <div class="nav-menu">
 
-            <!-- SEARCH -->
-            <div class="search-box">
+        <!-- ================================================== -->
+        <!-- MENU CONTENT -->
+        <!-- ================================================== -->
 
-                <input
-                    type="search"
-                    placeholder="Search products....."
-                    id="search-input"
-                >
+        <div class="menu-content">
 
-                <button>
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
+
+            <!-- CART -->
+
+            <div class="cart menu-item">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span id="cart-count">
+                    0
+                </span>
+
+                <span class="menu-text">
+                    Cart
+                </span>
+
+            </div>
+
+
+
+            <!-- USER -->
+
+            <div class="user menu-item">
+
+                <i class="fa-solid fa-user"></i>
+
+                <span class="menu-text">
+                    User
+                </span>
 
             </div>
 
 
-            <!-- SORT -->
-            <select id="sort-products">
-
-                <option value="default">
-                    Default
-                </option>
-
-                <option value="price-low">
-                    Price: Low to High
-                </option>
-
-                <option value="price-high">
-                    Price: High to Low
-                </option>
-
-                <option value="name-a-z">
-                    Name: A to Z
-                </option>
-
-                <option value="name-z-a">
-                    Name: Z to A
-                </option>
-
-            </select>
-
-
-            <!-- ICONS -->
-            <div class="icons">
-
-                <!-- CART -->
-                <div class="cart">
-
-                    <i class="fa-solid fa-cart-shopping"></i>
-
-                    <span id="cart-count">
-                        0
-                    </span>
-
-                </div>
-
-
-                <!-- USER -->
-                <div class="user-icon">
-
-                    <i class="fa-solid fa-user"></i>
-
-                </div>
-
-            </div>
-
         </div>
 
-    </header>
+    </details>
 
 
-    <!-- ============================== -->
-    <!-- MAIN -->
-    <!-- ============================== -->
-
-    <main>
-
-        <section id="products">
-
-        </section>
-
-    </main>
+</header>
 
 
-    <!-- ============================== -->
-    <!-- CART PANEL -->
-    <!-- ============================== -->
 
-    <div id="cart-panel">
+<!-- ====================================================== -->
+<!-- MAIN -->
+<!-- ====================================================== -->
 
-        <div class="cart-header">
-
-            <h2>
-                Your Cart
-            </h2>
-
-            <button id="close-cart">
-                ×
-            </button>
-
-        </div>
+<main>
 
 
-        <div id="cart-items">
+    <!-- ================================================== -->
+    <!-- PRODUCTS -->
+    <!-- ================================================== -->
 
-        </div>
+    <section id="products">
 
+        <!-- Products are created by JavaScript -->
 
-        <div class="cart-footer">
-
-            <p>
-                Subtotal:
-                $<span id="cart-subtotal">0</span>
-            </p>
-
-            <p>
-                Shipping:
-                $<span id="cart-shipping">10</span>
-            </p>
-
-            <h3>
-                Total:
-                $<span id="cart-total">0</span>
-            </h3>
-
-            <button id="checkout-btn">
-                Checkout
-            </button>
-
-        </div>
-
-    </div>
+    </section>
 
 
-    <!-- ============================== -->
-    <!-- CHECKOUT PANEL -->
-    <!-- ============================== -->
 
-    <div id="checkout-panel">
-
-        <div class="checkout-header">
-
-            <h2>
-                Checkout
-            </h2>
-
-            <button class="close-checkout">
-                ×
-            </button>
-
-        </div>
-
-
-        <form action="" id="checkout-form">
-
-            <label for="customer-name">
-                Full name
-            </label>
-
-            <input
-                type="text"
-                name=""
-                id="customer-name"
-                placeholder="Enter your name"
-            >
-
-
-            <label for="customer-email">
-                Email
-            </label>
-
-            <input
-                type="email"
-                id="customer-email"
-                placeholder="Enter your email"
-            >
-
-
-            <label for="customer-phone">
-                Phone
-            </label>
-
-            <input
-                type="tel"
-                id="customer-phone"
-                placeholder="Enter your phone number"
-            >
-
-
-            <label for="customer-address">
-                Address
-            </label>
-
-            <textarea
-                id="customer-address"
-                placeholder="Enter your Address"
-            ></textarea>
-
-
-            <button
-                type="submit"
-                id="place-order"
-            >
-                Place Order
-            </button>
-
-        </form>
-
-    </div>
-
-
-    <!-- ============================== -->
-    <!-- CONFIRMATION PANEL -->
-    <!-- ============================== -->
-
-    <div id="confirmation-panel">
-
-        <div class="confirmation-content">
-
-            <h2>
-                Order Confirmed
-            </h2>
-
-            <p>
-                Thank you for your order.
-            </p>
-
-            <p>
-                Order ID:
-                <strong id="order-id"></strong>
-            </p>
-
-            <p>
-                Customer Name:
-                <strong id="order-customer"></strong>
-            </p>
-
-            <p>
-                Total:
-                $<strong id="order-total"></strong>
-            </p>
-
-            <button id="continue shopping">
-                Continue Shopping
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <!-- ============================== -->
+    <!-- ================================================== -->
     <!-- PAGINATION -->
-    <!-- ============================== -->
+    <!-- ================================================== -->
 
     <div class="pagination">
+
 
         <button id="prev-page">
             Previous
         </button>
 
+
         <span id="page-number">
             1
         </span>
+
 
         <button id="next-page">
             Next
         </button>
 
+
     </div>
 
 
-    <!-- ============================== -->
-    <!-- PRODUCT DETAILS -->
-    <!-- ============================== -->
+</main>
 
-    <div id="product-details">
 
-        <button id="close-details">
-            ×
+
+<!-- ====================================================== -->
+<!-- CART PANEL -->
+<!-- ====================================================== -->
+
+<div id="cart-panel">
+
+
+    <!-- CART HEADER -->
+
+    <div class="cart-header">
+
+        <h2>
+            Your Cart
+        </h2>
+
+
+        <button id="close-cart">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+
+
+    <!-- CART ITEMS -->
+
+    <div id="cart-items">
+
+        <!-- Cart items generated by JavaScript -->
+
+    </div>
+
+
+
+    <!-- CART FOOTER -->
+
+    <div class="cart-footer">
+
+
+        <p>
+
+            <span>
+                Subtotal:
+            </span>
+
+            <span>
+                <span id="cart-subtotal">
+                    0
+                </span>
+                ETB
+            </span>
+
+        </p>
+
+
+
+        <p>
+
+            <span>
+                Shipping:
+            </span>
+
+            <span>
+                <span id="cart-shipping">
+                    0
+                </span>
+                ETB
+            </span>
+
+        </p>
+
+
+
+        <p class="cart-total">
+
+            <strong>
+                Total:
+            </strong>
+
+            <strong>
+                <span id="cart-total">
+                    0
+                </span>
+                ETB
+            </strong>
+
+        </p>
+
+
+
+        <button id="checkout-btn">
+            Checkout
         </button>
 
 
-        <img
-            id="details-image"
+    </div>
+
+
+</div>
+
+
+
+<!-- ====================================================== -->
+<!-- CHECKOUT PANEL -->
+<!-- ====================================================== -->
+
+<div id="checkout-panel">
+
+
+    <!-- CHECKOUT HEADER -->
+
+    <div class="checkout-header">
+
+        <h2>
+            Checkout
+        </h2>
+
+
+        <button class="close-checkout">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+
+
+    <!-- CHECKOUT FORM -->
+
+    <form id="checkout-form">
+
+
+        <!-- NAME -->
+
+        <label for="customer-name">
+            Full Name
+        </label>
+
+        <input
+            type="text"
+            id="customer-name"
+            placeholder="Enter your name"
         >
 
 
-        <h2 id="details-name"></h2>
+
+        <!-- EMAIL -->
+
+        <label for="customer-email">
+            Email
+        </label>
+
+        <input
+            type="email"
+            id="customer-email"
+            placeholder="example@gmail.com"
+        >
 
 
-        <p id="details-price"></p>
+
+        <!-- PHONE -->
+
+        <label for="customer-phone">
+            Phone
+        </label>
+
+        <input
+            type="text"
+            id="customer-phone"
+            placeholder="09xxxxxxxx"
+        >
 
 
-        <p id="details-description"></p>
+
+        <!-- ADDRESS -->
+
+        <label for="customer-address">
+            Address
+        </label>
+
+        <textarea
+            id="customer-address"
+            placeholder="Enter your address..."
+        ></textarea>
 
 
-        <button id="details-cart">
-            Add to Cart
+
+        <!-- PLACE ORDER -->
+
+        <button type="submit" id="place-order">
+            Place Order
         </button>
+
+
+    </form>
+
+
+</div>
+
+
+
+<!-- ====================================================== -->
+<!-- PRODUCT DETAILS -->
+<!-- ====================================================== -->
+
+<div id="product-details">
+
+
+    <!-- CLOSE -->
+
+    <button id="close-details">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+
+
+    <!-- IMAGE -->
+
+    <img
+        id="details-image"
+        src=""
+        alt="Product"
+    >
+
+
+
+    <!-- NAME -->
+
+    <h2 id="details-name">
+        Product Name
+    </h2>
+
+
+
+    <!-- PRICE -->
+
+    <p id="details-price">
+        0 ETB
+    </p>
+
+
+
+    <!-- DESCRIPTION -->
+
+    <p id="details-description">
+        Product description
+    </p>
+
+
+
+    <!-- ADD TO CART -->
+
+    <button id="details-cart">
+        Add to Cart
+    </button>
+
+
+</div>
+
+
+
+<!-- ====================================================== -->
+<!-- CONFIRMATION PANEL -->
+<!-- ====================================================== -->
+
+<div id="confirmation-panel">
+
+
+    <div class="confirmation-content">
+
+
+        <!-- ICON -->
+
+        <div class="confirmation-icon">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+        </div>
+
+
+
+        <h2>
+            Order Confirmed
+        </h2>
+
+
+
+        <p>
+            Your order has been placed successfully.
+        </p>
+
+
+
+        <!-- ORDER ID -->
+
+        <p>
+
+            <strong>
+                Order ID:
+            </strong>
+
+            <span id="order-id"></span>
+
+        </p>
+
+
+
+        <!-- CUSTOMER -->
+
+        <p>
+
+            <strong>
+                Customer:
+            </strong>
+
+            <span id="order-customer"></span>
+
+        </p>
+
+
+
+        <!-- TOTAL -->
+
+        <p>
+
+            <strong>
+                Total:
+            </strong>
+
+            <span id="order-total"></span>
+            ETB
+
+        </p>
+
+
+
+        <!-- CONTINUE -->
+
+        <button id="continue-shopping">
+            Continue Shopping
+        </button>
+
 
     </div>
 
 
-    <!-- ============================== -->
-    <!-- JAVASCRIPT -->
-    <!-- ============================== -->
+</div>
 
-    <script src="./shop.js"></script>
+
+
+<!-- ====================================================== -->
+<!-- JAVASCRIPT -->
+<!-- ====================================================== -->
+
+<script src="./shop.js"></script>
 
 </body>
 
