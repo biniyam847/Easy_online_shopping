@@ -233,7 +233,7 @@ const orderTotal =
     document.getElementById("order-total");
 
 const continueShopping =
-    document.getElementById("continue shopping");
+    document.getElementById("continue-shopping");
 
 
 // ==============================
